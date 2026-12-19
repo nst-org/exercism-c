@@ -98,8 +98,7 @@ static void test_all_numbers_are_multiples_of_1(void)
 static void test_no_factors_means_an_empty_sum(void)
 {
    TEST_IGNORE();
-   const unsigned int multiples[] = { 0 };
-   TEST_ASSERT_EQUAL(0, sum(multiples, NUM_OF_ELEMENTS(multiples), 10000));
+   TEST_ASSERT_EQUAL(0, sum(NULL, 0, 10000));
 }
 
 static void test_the_only_multiple_of_0_is_0(void)
