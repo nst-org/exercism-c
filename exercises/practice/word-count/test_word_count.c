@@ -54,7 +54,7 @@ static void test_count_one_word(void)
 {
    int index = 0;
    int actual_word_count;
-   char *input_text = "word";
+   const char *input_text = "word";
    const int expected_word_count = 1;
 
    // build the expected solution
@@ -76,7 +76,7 @@ static void test_count_one_of_each_word(void)
    TEST_IGNORE();   // delete this line to run test
    int index = 0;
    int actual_word_count;
-   char *input_text = "one of each";
+   const char *input_text = "one of each";
    const int expected_word_count = 3;
 
    // build the expected solution
@@ -104,7 +104,7 @@ static void test_multiple_occurrences_of_a_word(void)
    TEST_IGNORE();
    int index = 0;
    int actual_word_count;
-   char *input_text = "one fish two fish red fish blue fish";
+   const char *input_text = "one fish two fish red fish blue fish";
    const int expected_word_count = 5;
 
    // build the expected solution
@@ -138,7 +138,7 @@ static void test_handles_cramped_lists(void)
    TEST_IGNORE();
    int index = 0;
    int actual_word_count;
-   char *input_text = "one,two,three";
+   const char *input_text = "one,two,three";
    const int expected_word_count = 3;
 
    // build the expected solution
@@ -166,7 +166,7 @@ static void test_handles_expanded_lists(void)
    TEST_IGNORE();
    int index = 0;
    int actual_word_count;
-   char *input_text = "one,\ntwo,\nthree";
+   const char *input_text = "one,\ntwo,\nthree";
    const int expected_word_count = 3;
 
    // build the expected solution
@@ -194,7 +194,7 @@ static void test_ignore_punctuation(void)
    TEST_IGNORE();
    int index = 0;
    int actual_word_count;
-   char *input_text = "car: carpet as java: javascript!!&@$%^&";
+   const char *input_text = "car: carpet as java: javascript!!&@$%^&";
    const int expected_word_count = 5;
 
    // build the expected solution
@@ -228,7 +228,7 @@ static void test_include_numbers(void)
    TEST_IGNORE();
    int index = 0;
    int actual_word_count;
-   char *input_text = "testing, 1, 2 testing";
+   const char *input_text = "testing, 1, 2 testing";
    const int expected_word_count = 3;
 
    // build the expected solution
@@ -256,7 +256,7 @@ static void test_normalize_case(void)
    TEST_IGNORE();
    int index = 0;
    int actual_word_count;
-   char *input_text = "go Go GO Stop stop";
+   const char *input_text = "go Go GO Stop stop";
    const int expected_word_count = 2;
 
    // build the expected solution
@@ -281,7 +281,7 @@ static void test_with_apostrophes(void)
    TEST_IGNORE();
    int index = 0;
    int actual_word_count;
-   char *input_text =
+   const char *input_text =
        "'First: don't laugh. Then: don't cry. You're getting it.'";
    const int expected_word_count = 8;
 
@@ -325,7 +325,7 @@ static void test_with_quotations(void)
    TEST_IGNORE();
    int index = 0;
    int actual_word_count;
-   char *input_text = "Joe can't tell between 'large' and large.";
+   const char *input_text = "Joe can't tell between 'large' and large.";
    const int expected_word_count = 6;
 
    // build the expected solution
@@ -362,7 +362,7 @@ static void test_substrings_from_the_beginning(void)
    TEST_IGNORE();
    int index = 0;
    int actual_word_count;
-   char *input_text = "Joe can't tell between app, apple and a.";
+   const char *input_text = "Joe can't tell between app, apple and a.";
    const int expected_word_count = 8;
 
    // build the expected solution
@@ -405,7 +405,7 @@ static void test_multiple_spaces_not_detected_as_a_word(void)
    TEST_IGNORE();
    int index = 0;
    int actual_word_count;
-   char *input_text = " multiple   whitespaces";
+   const char *input_text = " multiple   whitespaces";
    const int expected_word_count = 2;
 
    // build the expected solution
@@ -430,7 +430,7 @@ static void test_alternating_word_separators_not_detected_as_a_word(void)
    TEST_IGNORE();
    int index = 0;
    int actual_word_count;
-   char *input_text = ",\n,one,\n ,two \n 'three'";
+   const char *input_text = ",\n,one,\n ,two \n 'three'";
    const int expected_word_count = 3;
 
    // build the expected solution
@@ -458,7 +458,7 @@ static void test_quotation_for_word_with_apostrophe(void)
    TEST_IGNORE();
    int index = 0;
    int actual_word_count;
-   char *input_text = "can, can't, 'can't'";
+   const char *input_text = "can, can't, 'can't'";
    const int expected_word_count = 2;
 
    // build the expected solution
