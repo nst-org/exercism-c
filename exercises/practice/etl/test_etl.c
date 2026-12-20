@@ -10,6 +10,7 @@ void tearDown(void)
 {
 }
 
+// Compares items position by position, so the output must be sorted alphabetically by key.
 static int compare_map(new_map *a, new_map *b, int len)
 {
    if (a == NULL)
