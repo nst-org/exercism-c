@@ -12,6 +12,17 @@ void tearDown(void)
 {
 }
 
+static void check_annotation_line(const char **garden, const char **expected,
+                                  const size_t rows, UNITY_LINE_TYPE line)
+{
+   char **actual = annotate(garden, rows);
+   UNITY_TEST_ASSERT_EQUAL_STRING_ARRAY(expected, actual, rows, line, NULL);
+   free_annotation(actual);
+}
+
+#define check_annotation(garden, expected)                                     \
+   check_annotation_line((garden), (expected), ARRAY_SIZE(expected), __LINE__)
+
 static void test_annotate_no_rows(void)
 {
    const char **garden = NULL;
@@ -25,10 +36,7 @@ static void test_annotate_no_columns(void)
    TEST_IGNORE();   // delete this line to run test
    const char *garden[] = { "" };
    const char *expected[] = { "" };
-   const size_t rows = ARRAY_SIZE(expected);
-   char **actual = annotate(garden, rows);
-   TEST_ASSERT_EQUAL_STRING_ARRAY(expected, actual, rows);
-   free_annotation(actual);
+   check_annotation(garden, expected);
 }
 
 static void test_annotate_no_flowers(void)
@@ -48,10 +56,7 @@ static void test_annotate_no_flowers(void)
       "   "
       // clang-format on
    };
-   const size_t rows = ARRAY_SIZE(expected);
-   char **actual = annotate(garden, rows);
-   TEST_ASSERT_EQUAL_STRING_ARRAY(expected, actual, rows);
-   free_annotation(actual);
+   check_annotation(garden, expected);
 }
 
 static void test_annotate_garden_full_of_flowers(void)
@@ -71,10 +76,7 @@ static void test_annotate_garden_full_of_flowers(void)
       "***"
       // clang-format on
    };
-   const size_t rows = ARRAY_SIZE(expected);
-   char **actual = annotate(garden, rows);
-   TEST_ASSERT_EQUAL_STRING_ARRAY(expected, actual, rows);
-   free_annotation(actual);
+   check_annotation(garden, expected);
 }
 
 static void test_annotate_flower_surrounded_by_spaces(void)
@@ -94,10 +96,7 @@ static void test_annotate_flower_surrounded_by_spaces(void)
       "111"
       // clang-format on
    };
-   const size_t rows = ARRAY_SIZE(expected);
-   char **actual = annotate(garden, rows);
-   TEST_ASSERT_EQUAL_STRING_ARRAY(expected, actual, rows);
-   free_annotation(actual);
+   check_annotation(garden, expected);
 }
 
 static void test_annotate_space_surrounded_by_flowers(void)
@@ -117,10 +116,7 @@ static void test_annotate_space_surrounded_by_flowers(void)
       "***"
       // clang-format on
    };
-   const size_t rows = ARRAY_SIZE(expected);
-   char **actual = annotate(garden, rows);
-   TEST_ASSERT_EQUAL_STRING_ARRAY(expected, actual, rows);
-   free_annotation(actual);
+   check_annotation(garden, expected);
 }
 
 static void test_annotate_horizontal_line(void)
@@ -136,10 +132,7 @@ static void test_annotate_horizontal_line(void)
       "1*2*1"
       // clang-format on
    };
-   const size_t rows = ARRAY_SIZE(expected);
-   char **actual = annotate(garden, rows);
-   TEST_ASSERT_EQUAL_STRING_ARRAY(expected, actual, rows);
-   free_annotation(actual);
+   check_annotation(garden, expected);
 }
 
 static void test_annotate_horizontal_line_flowers_at_edges(void)
@@ -155,10 +148,7 @@ static void test_annotate_horizontal_line_flowers_at_edges(void)
       "*1 1*"
       // clang-format on
    };
-   const size_t rows = ARRAY_SIZE(expected);
-   char **actual = annotate(garden, rows);
-   TEST_ASSERT_EQUAL_STRING_ARRAY(expected, actual, rows);
-   free_annotation(actual);
+   check_annotation(garden, expected);
 }
 
 static void test_annotate_vertical_line(void)
@@ -182,10 +172,7 @@ static void test_annotate_vertical_line(void)
       "1"
       // clang-format on
    };
-   const size_t rows = ARRAY_SIZE(expected);
-   char **actual = annotate(garden, rows);
-   TEST_ASSERT_EQUAL_STRING_ARRAY(expected, actual, rows);
-   free_annotation(actual);
+   check_annotation(garden, expected);
 }
 
 static void test_annotate_vertical_line_flowers_at_edges(void)
@@ -209,10 +196,7 @@ static void test_annotate_vertical_line_flowers_at_edges(void)
       "*"
       // clang-format on
    };
-   const size_t rows = ARRAY_SIZE(expected);
-   char **actual = annotate(garden, rows);
-   TEST_ASSERT_EQUAL_STRING_ARRAY(expected, actual, rows);
-   free_annotation(actual);
+   check_annotation(garden, expected);
 }
 
 static void test_annotate_cross(void)
@@ -236,10 +220,7 @@ static void test_annotate_cross(void)
       " 2*2 "
       // clang-format on
    };
-   const size_t rows = ARRAY_SIZE(expected);
-   char **actual = annotate(garden, rows);
-   TEST_ASSERT_EQUAL_STRING_ARRAY(expected, actual, rows);
-   free_annotation(actual);
+   check_annotation(garden, expected);
 }
 
 static void test_annotate_large_garden(void)
@@ -265,10 +246,7 @@ static void test_annotate_large_garden(void)
       "111111"
       // clang-format on
    };
-   const size_t rows = ARRAY_SIZE(expected);
-   char **actual = annotate(garden, rows);
-   TEST_ASSERT_EQUAL_STRING_ARRAY(expected, actual, rows);
-   free_annotation(actual);
+   check_annotation(garden, expected);
 }
 
 int main(void)
