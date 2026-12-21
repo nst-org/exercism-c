@@ -14,11 +14,14 @@ void tearDown(void)
    res = NULL;
 }
 
-static void check_translate(const char *phrase, const char *expected)
+static void check_translate_line(const char *phrase, const char *expected,
+                                 UNITY_LINE_TYPE line)
 {
    res = translate(phrase);
-   TEST_ASSERT_EQUAL_STRING(expected, res);
+   UNITY_TEST_ASSERT_EQUAL_STRING(expected, res, line, NULL);
 }
+
+#define check_translate(phrase, exp) check_translate_line(phrase, exp, __LINE__)
 
 static void test_word_beginning_with_a(void)
 {
